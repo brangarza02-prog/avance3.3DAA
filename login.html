@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gestión de Tareas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+    <header class="header">
+        <h1><i class="fa-solid fa-layer-group"></i> TaskManager Pro</h1>
+        <p>Organiza tu día de forma inteligente</p>
+    </header>
+
+    <div class="glass-card" id="login-section">
+        <h2>Bienvenido</h2>
+        <p class="subtitle">Ingresa con cualquier cuenta para continuar</p>
+        <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input id="user" placeholder="Usuario">
+        </div>
+        <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input id="pass" type="password" placeholder="Contraseña">
+        </div>
+        <button onclick="login()" class="btn-primary">Ingresar <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // Si ya existe sesión activa, saltar al index
+    if (localStorage.getItem("user")) {
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

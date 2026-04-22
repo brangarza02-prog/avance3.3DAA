@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tareas</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome (Íconos) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SweetAlert2 (Notificaciones modernas) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Fondo dinámico -->
+<div class="overlay"></div>
+
+<div class="container">
+    <header class="header">
+        <h1><i class="fa-solid fa-layer-group"></i> TaskManager Pro</h1>
+        <p>Panel de Administración</p>
+    </header>
+
+    <!-- APP PRINCIPAL -->
+    <div id="app-section">
+        <!-- CREAR TAREA -->
+        <div class="glass-card new-task-card">
+            <h2><i class="fa-solid fa-plus-circle"></i> Nueva Tarea</h2>
+            <div class="form-row">
+                <input id="tarea" placeholder="¿Qué necesitas hacer hoy?">
+                <button onclick="crearTarea()" class="btn-success"><i class="fa-solid fa-check"></i> Agregar</button>
+            </div>
+        </div>
+
+        <!-- LISTA DE TAREAS -->
+        <div class="glass-card list-card">
+            <h2><i class="fa-solid fa-list-check"></i> Tus Tareas</h2>
+            <ul id="lista"></ul>
+        </div>
+        
+        <div class="logout-container">
+            <button onclick="logout()" class="btn-danger"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // Validar si el usuario tiene una sesión activa mediante LocalStorage
+    if (!localStorage.getItem("user")) {
+        window.location.href = "login.html";
+    } else {
+        cargarTareas();
+    }
+</script>
+
+</body>
+</html>
